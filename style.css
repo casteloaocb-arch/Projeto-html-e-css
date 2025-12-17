@@ -1,0 +1,113 @@
+/* ------------------------ */
+/* 1. RESET BÁSICO E FONTES */
+/* ------------------------ */
+* {
+    /* Remove margens e preenchimentos padrão do navegador */
+    margin: 0;
+    padding: 0;
+    /* Faz o padding e a borda serem incluídos na largura/altura */
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+body {
+    background-color: #f4f4f9; /* Fundo cinza claro */
+    color: #333; /* Cor do texto principal */
+    line-height: 1.6;
+}
+
+/* ------------------------ */
+/* 2. CABEÇALHO E RODAPÉ    */
+/* ------------------------ */
+.cabecalho {
+    background-color: #2c3e50; /* Azul escuro */
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    border-bottom: 4px solid #3498db;
+}
+
+.cabecalho h1 {
+    margin-bottom: 10px;
+    font-size: 2.5em;
+}
+
+.rodape {
+    text-align: center;
+    padding: 20px;
+    background-color: #ecf0f1;
+    color: #7f8c8d;
+    margin-top: 40px;
+    font-size: 0.85em;
+}
+
+/* ------------------------ */
+/* 3. LAYOUT DOS CARDS      */
+/* ------------------------ */
+.container-cards {
+    /* Ativa o Flexbox para alinhar os cards */
+    display: flex;
+    /* Permite quebra de linha em telas pequenas */
+    flex-wrap: wrap; 
+    /* Centraliza os cards horizontalmente */
+    justify-content: center; 
+    /* Adiciona espaço acima do container */
+    margin-top: 40px;
+    padding: 0 15px;
+    gap: 20px; /* Espaço entre os cards */
+}
+
+.card {
+    /* Define a largura máxima para cada card */
+    max-width: 350px; 
+    /* Garante que o card ocupe o espaço disponível, 
+       mas não ultrapasse a largura máxima */
+    flex: 1 1 300px; 
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden; /* Garante que a imagem se ajuste ao raio da borda */
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Efeito de hover */
+.card:hover {
+    transform: translateY(-5px); /* Move o card levemente para cima */
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* ------------------------ */
+/* 4. CONTEÚDO DO CARD      */
+/* ------------------------ */
+.card-imagem {
+    width: 100%;
+    height: auto;
+    /* Garante que a imagem não distorça */
+    display: block; 
+}
+
+.card-conteudo {
+    padding: 20px;
+}
+
+.card-titulo {
+    font-size: 1.5em;
+    color: #3498db; /* Azul */
+    margin-bottom: 10px;
+}
+
+.card-texto {
+    font-size: 1em;
+    color: #666;
+}
+
+/* ------------------------ */
+/* 5. RESPONSIVIDADE (Opcional) */
+/* ------------------------ */
+@media (max-width: 768px) {
+    /* Em telas menores, os cards podem ocupar toda a largura */
+    .card {
+        flex-basis: 100%; 
+        max-width: 90%;
+    }
+}
